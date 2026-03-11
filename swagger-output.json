@@ -1,0 +1,93 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "IA Ticket Classifier API",
+    "description": "API para clasificar tickets de soporte técnico usando LLMs (Groq/Llama)",
+    "version": "1.0.0"
+  },
+  "host": "localhost:3000",
+  "basePath": "/",
+  "schemes": [
+    "http"
+  ],
+  "paths": {
+    "/api/tickets/classify": {
+      "post": {
+        "summary": "Clasifica un ticket de soporte",
+        "description": "Envía un mensaje para que la IA determine categoría, prioridad y sentimiento.",
+        "parameters": [
+          {
+            "name": "obj",
+            "in": "body",
+            "description": "Mensaje del ticket",
+            "schema": {
+              "$ref": "#/definitions/TicketRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Clasificación exitosa",
+            "schema": {
+              "$ref": "#/definitions/TicketResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Contenido bloqueado por lenguaje ofensivo"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "TicketRequest": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "example": "No puedo iniciar sesión en la plataforma"
+        }
+      }
+    },
+    "TicketResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "example": "success"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "categoria": {
+              "type": "string",
+              "example": "bug"
+            },
+            "prioridad": {
+              "type": "string",
+              "example": "alta"
+            },
+            "sentimiento": {
+              "type": "string",
+              "example": "frustrado"
+            },
+            "resumen_breve": {
+              "type": "string",
+              "example": "Error de login"
+            },
+            "lenguaje_ofensivo": {
+              "type": "boolean",
+              "example": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
